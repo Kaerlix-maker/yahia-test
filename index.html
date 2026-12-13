@@ -1034,109 +1034,13 @@
         .sheet label { display: block; }
         .sheet .error { margin: 0 0 .6rem; }
 
-        /* ===== layout refresh: same colors, clearer order. Delete this block to revert ===== */
-        .container { padding-top: .75rem; }
-
-        /* compact ID card so rides appear sooner */
-        .id-card { padding-top: .85rem; padding-bottom: 1rem; margin-bottom: 1rem; }
-        .id-top { margin-bottom: .5rem; font-size: 11px; }
-        .id-card .avatar { width: 44px; height: 44px; border-radius: 13px; font-size: 21px; }
-        .id-card .user-name { font-size: 17px; }
-        .id-balance { margin-top: .6rem; }
-
-        .section-head { margin: 1.25rem 0 .75rem; }
-        .section-head h2 { font-size: 21px; }
-        .list { gap: 1rem; }
-
-        /* ride card: destination and price first, then time, then people */
-        .ride-head { align-items: center; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
-        .ride-dest { font-size: 19px; line-height: 1.4; margin-top: .35rem; }
-        .price { min-width: 92px; flex: none; }
-        .price b { display: block; font-size: 26px; line-height: 1.2; }
-        .price span { display: block; font-size: 11px; }
-        .ride-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin: .75rem 0; }
-        .ride-meta .chip { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 38px; }
-        .ride > .btn { margin-top: .75rem; }
-
-        /* easier to tap */
-        .btn:not(.btn-sm) { min-height: 48px; }
-        .form-card { padding: 1.1rem; }
-
-        @media (max-width: 360px) {
-            .ride-meta { grid-template-columns: 1fr 1fr; }
-            .price { min-width: 76px; }
-        }
-
-        /* ===== dark glass style, same navy + yellow. Delete this block to revert ===== */
-        html:root {
-            color-scheme: dark;
-            --brand: #2a4386;
-            --brand-2: #34519e;
-            --on-brand: #ffffff;
-            --on-yellow: #142245;
-            --auth-bg: #0a101e;
-            --heading: #f1f4fa;
-            --text: #dfe5f1;
-            --text-2: #b8c3da;
-            --muted: #8d99b2;
-            --paper: #0c1322;
-            --card: #151e33;
-            --surface: #1b2540;
-            --line: #27345a;
-            --seg: #0f1729;
-            --fill: #1f2a46;
-            --fill-2: #222d4a;
-            --fill-2-hover: #2b3858;
-            --fill-3: #18223a;
-            --dash: #36466f;
-            --topbar: rgba(12,19,34,.86);
-            --empty-bg: rgba(21,30,51,.72);
-            --grid: rgba(120,150,230,.06);
-            --yellow: #ffc21a;
-            --yellow-soft: rgba(255,194,26,.14);
-            --yellow-text: #ffd75e;
-            --blue: #82a8ff;
-            --blue-soft: rgba(90,135,255,.16);
-            --blue-text: #a9c2ff;
-            --coral: #ff7a63;
-            --coral-soft: rgba(255,107,84,.15);
-            --coral-soft-2: rgba(255,107,84,.26);
-            --coral-text: #ffaa9b;
-            --orange: #f5a524;
-            --orange-soft: rgba(245,165,36,.15);
-            --green: #3ccf8e;
-            --green-soft: rgba(60,207,142,.14);
-            --green-line: rgba(60,207,142,.35);
-            --green-text: #80e4b6;
-            --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.22);
-            --shadow-lg: 0 12px 30px rgba(0,0,0,.45);
-        
-            --paper: #090f20; --card: rgba(30,43,80,.55); --surface: #16213f; --line: rgba(255,255,255,.11);
-            --topbar: rgba(9,15,32,.7); --heading: #ffffff; --brand: #1c2b55;
-        }
-        [data-theme-btn] { display: none !important; }
-        body { background-image: radial-gradient(ellipse 70% 45% at 0% 15%, rgba(47,111,237,.28), transparent 70%),
-               radial-gradient(ellipse 65% 40% at 100% 65%, rgba(255,194,26,.14), transparent 70%); background-attachment: fixed; }
-
-        /* floating pill top bar */
-        .topbar { top: 8px; margin: 8px 12px 0; border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-
-        /* glass cards */
-        .ride, .form-card, .auth-card, .id-card { border: 1px solid var(--line); border-radius: 24px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 18px 40px rgba(0,0,0,.35);
-            -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-        .auth-card { background: rgba(22,33,63,.82); }
-        .id-card { background: linear-gradient(145deg, rgba(56,76,138,.6), rgba(20,31,62,.7)); }
-        .section-head h2 { font-size: 26px; line-height: 1.35; }
-
-        /* glowing yellow pill for the main action */
-        .btn:not(.btn-light):not(.btn-danger):not(.btn-ghost) { background: linear-gradient(100deg, #ffc21a, #ffe08a); color: #142245; box-shadow: 0 8px 26px rgba(255,194,26,.3); }
-        .btn { border-radius: 999px; }
-        .price { background: rgba(255,194,26,.12); border: 1px solid rgba(255,194,26,.35); }
-
-        .tabs { background: rgba(18,28,56,.82); border-radius: 999px; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-        .tab-btn { border-radius: 999px; }
-        .tab-btn.active { background: rgba(255,194,26,.16); color: #ffd04d; box-shadow: inset 0 0 0 1px rgba(255,194,26,.4); }
+        /* bottom bar: line icons in circles */
+        .tabs { background: rgba(20,34,69,.92); border: 1px solid rgba(255,255,255,.1); border-radius: 999px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+        .tab-btn { color: rgba(255,255,255,.7); gap: 4px; padding: .25rem; }
+        .tab-btn .ti { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+        .tab-btn .ti svg { width: 22px; height: 22px; }
+        .tab-btn.active { background: transparent; color: #fff; }
+        .tab-btn.active .ti { background: #fff; color: #142245; }
 </style>
 </head>
 <body class="booting">
@@ -1334,10 +1238,10 @@ setTimeout(function () { document.body.classList.remove('booting'); }, 6000);
         <!-- DRIVER SECTION -->
         <div id="driverSection" style="display: none;">
             <nav class="tabs">
-                <button class="tab-btn active" data-page="dMyRides" onclick="switchTab('dMyRides', this)"><span class="ti">🚗</span>رحلاتي</button>
-                <button class="tab-btn" data-page="dCreate" onclick="switchTab('dCreate', this)"><span class="ti">➕</span>رحلة جديدة</button>
-                <button class="tab-btn" data-page="dRequests" onclick="switchTab('dRequests', this)"><span class="ti">📋</span>الطلبات</button>
-                <button class="tab-btn" data-page="dAccount" onclick="switchTab('dAccount', this)"><span class="ti">👤</span>حسابي</button>
+                <button class="tab-btn active" data-page="dMyRides" onclick="switchTab('dMyRides', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.8-4.5A2 2 0 0 1 8.700 5h6.600a2 2 0 0 1 1.900 1.500L19 11"/><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M6 18v2M18 18v2M7 14.500h.01M17 14.500h.01"/></svg></span>رحلاتي</button>
+                <button class="tab-btn" data-page="dCreate" onclick="switchTab('dCreate', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>رحلة جديدة</button>
+                <button class="tab-btn" data-page="dRequests" onclick="switchTab('dRequests', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg></span>الطلبات</button>
+                <button class="tab-btn" data-page="dAccount" onclick="switchTab('dAccount', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg></span>حسابي</button>
             </nav>
 
             <div id="dMyRides" class="page active">
@@ -1497,10 +1401,10 @@ setTimeout(function () { document.body.classList.remove('booting'); }, 6000);
         <!-- PASSENGER SECTION -->
         <div id="passengerSection" style="display: none;">
             <nav class="tabs">
-                <button class="tab-btn active" data-page="pRides" onclick="switchTab('pRides', this)"><span class="ti">🚗</span>الرحلات</button>
-                <button class="tab-btn" data-page="pMyRequests" onclick="switchTab('pMyRequests', this)"><span class="ti">📝</span>طلباتي</button>
-                <button class="tab-btn" data-page="pGroups" onclick="switchTab('pGroups', this)"><span class="ti">🎓</span>الجامعات</button>
-                <button class="tab-btn" data-page="pTickets" onclick="switchTab('pTickets', this)"><span class="ti">🎫</span>تذاكري</button>
+                <button class="tab-btn active" data-page="pRides" onclick="switchTab('pRides', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.8-4.5A2 2 0 0 1 8.700 5h6.600a2 2 0 0 1 1.900 1.500L19 11"/><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M6 18v2M18 18v2M7 14.500h.01M17 14.500h.01"/></svg></span>الرحلات</button>
+                <button class="tab-btn" data-page="pMyRequests" onclick="switchTab('pMyRequests', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg></span>طلباتي</button>
+                <button class="tab-btn" data-page="pGroups" onclick="switchTab('pGroups', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg></span>الجامعات</button>
+                <button class="tab-btn" data-page="pTickets" onclick="switchTab('pTickets', this)"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12"/></svg></span>تذاكري</button>
             </nav>
 
             <div id="pRides" class="page active">
